@@ -11,4 +11,5 @@ const messages = [
   },
 ];
 
-module.exports = { messages };
+const addMessage = (text, user, added) => messages.push({ text, user, added });
+module.exports = { messages, addMessage };

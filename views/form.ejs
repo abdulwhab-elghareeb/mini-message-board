@@ -1,0 +1,18 @@
+<%- include('./partials/header') %>
+<h1>Add a new message</h1>
+<form action="/new" method="post">
+  <div>
+    <label>
+      Author:
+      <input type="text" name="authorName" />
+    </label>
+  </div>
+  <div>
+    <label>
+      Message:
+      <input type="text" name="messageText" />
+    </label>
+  </div>
+  <button>Submit</button>
+</form>
+<%- include('./partials/footer') %>
