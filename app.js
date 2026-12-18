@@ -13,5 +13,5 @@ app.use("/", indexRouter);
 
 app.listen(PORT, (err) => {
   if (err) throw err;
-  console.log(`Server is listening at port: ${PORT}`);
+  console.log(`Server is listening on port: ${PORT}`);
 });
