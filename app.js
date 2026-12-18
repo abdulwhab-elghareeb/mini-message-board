@@ -10,6 +10,16 @@ app.use(express.static(path.join(__dirname, "/public")));
 app.set("view engine", "ejs");
 
 app.use("/", indexRouter);
+app.use((err, req, res, next) => {
+  console.error(err);
+  res
+    .status(err.statusCode || 500)
+    .render("./pages/error", {
+      title: err.name,
+      message: err.message,
+      link: "/",
+    });
+});
 
 app.listen(PORT, (err) => {
   if (err) throw err;

@@ -1,4 +1,5 @@
 const db = require("../db");
+const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 function loadMessages(req, res) {
   const messages = db.messages;
@@ -22,7 +23,9 @@ function addMessage(req, res) {
 function openMessage(req, res) {
   const { messageId } = req.params;
   const message = db.getMessage(Number(messageId));
-  message;
+
+  if(!message) throw new CustomNotFoundError("Message Not Found")
+
   res.render("./pages/message", {
     title: `Message ${messageId}`,
     message,
