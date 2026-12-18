@@ -27,7 +27,7 @@ function openMessage(req, res) {
   if(!message) throw new CustomNotFoundError("Message Not Found")
 
   res.render("./pages/message", {
-    title: `Message ${messageId}`,
+    title: `${message.user}'s Message`,
     message,
     link: "/",
   });
