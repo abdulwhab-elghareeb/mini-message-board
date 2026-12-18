@@ -1,7 +1,11 @@
 <%- include('../partials/header') %>
-<article>
-  <p><%= message.user %></p>
-  <p><%= message.text %></p>
-  <p><%= message.added %></p>
-</article>
+<main class="wrapper">
+  <article>
+    <h1><%= `${message.user}'s Message` %></h1>
+    <p class="message"><%= message.text %></p>
+    <time datetime=<%= message.added.slice(0, message.added.indexOf("|")) %>>
+      <%= message.added %>
+    </time>
+  </article>
+</main>
 <%- include('../partials/footer') %>

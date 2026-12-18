@@ -15,7 +15,7 @@ function loadForm(req, res) {
 
 function addMessage(req, res) {
   const { authorName, messageText } = req.body;
-  db.addMessage(messageText, authorName, new Date());
+  db.addMessage(messageText, authorName);
   res.redirect("/");
 }
 

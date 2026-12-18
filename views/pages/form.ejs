@@ -1,18 +1,29 @@
 <%- include('../partials/header') %>
-<h1>Add a new message</h1>
-<form action="/new" method="post">
-  <div>
-    <label>
-      Author:
-      <input type="text" name="authorName" />
-    </label>
-  </div>
-  <div>
-    <label>
-      Message:
-      <input type="text" name="messageText" />
-    </label>
-  </div>
-  <button>Submit</button>
-</form>
+<main class="wrapper">
+  <h1>Add a new message</h1>
+  <form action="/new" method="post">
+    <div>
+      <label for="author-name"> Author </label>
+      <input
+        type="text"
+        name="authorName"
+        id="author-name"
+        required
+        maxlength="30"
+        placeholder="Your Name"
+      />
+    </div>
+    <div>
+      <label for="message-text"> Message </label>
+      <textarea
+        type="text"
+        name="messageText"
+        id="message-text"
+        required
+        placeholder="Your Message"
+      ></textarea>
+    </div>
+    <button>Submit</button>
+  </form>
+</main>
 <%- include('../partials/footer') %>

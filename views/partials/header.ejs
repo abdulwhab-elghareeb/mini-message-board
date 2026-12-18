@@ -7,4 +7,8 @@
     <title><%= title %></title>
   </head>
   <body>
-    <a href=<%= link %>><%= link === '/new' ? 'Add A Message' : 'Messages' %></a>
+    <nav>
+      <a href=<%= link %> class=<%= link === "/new"? 'right' : 'left' %>>
+         <%= link === '/new' ? 'Add A Message' : 'Messages' %>
+      </a>
+    </nav>
