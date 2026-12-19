@@ -2,7 +2,7 @@ const path = require("node:path");
 const express = require("express");
 
 const app = express();
-const PORT = 3000;
+const PORT = 3800;
 const indexRouter = require("./routes/indexRouter");
 
 app.use(express.urlencoded({ extended: true }));
