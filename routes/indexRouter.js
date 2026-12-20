@@ -1,15 +1,15 @@
 const { Router } = require("express");
 const {
-  loadMessages,
-  loadForm,
-  addMessage,
-  openMessage,
+  loadMessagesGet,
+  addMessageGet,
+  addMessagePost,
+  openMessageGet,
 } = require("../controllers/indexController");
 const indexRouter = Router();
 
-indexRouter.get("/", loadMessages);
-indexRouter.get("/new", loadForm);
-indexRouter.post("/new", addMessage);
-indexRouter.get("/message:messageId", openMessage);
+indexRouter.get("/", loadMessagesGet);
+indexRouter.get("/new", addMessageGet);
+indexRouter.post("/new", addMessagePost);
+indexRouter.get("/message:messageId", openMessageGet);
 
 module.exports = indexRouter;

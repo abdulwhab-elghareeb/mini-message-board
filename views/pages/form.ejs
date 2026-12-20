@@ -3,25 +3,34 @@
   <h1>Add a new message</h1>
   <form action="/new" method="post">
     <div>
-      <label for="author-name"> Author </label>
+      <label for="authorName"> Author </label>
       <input
         type="text"
         name="authorName"
-        id="author-name"
+        id="authorName"
         required
-        maxlength="30"
         placeholder="Your Name"
       />
+      <% locals.errors && errors.forEach(err => { %>
+        <% if(err.path === 'authorName') { %>
+          <p class="error"><%= err.msg %></p>
+       <% } %>
+      <% }) %>
     </div>
     <div>
-      <label for="message-text"> Message </label>
+      <label for="messageContent"> Message </label>
       <textarea
         type="text"
-        name="messageText"
-        id="message-text"
+        name="messageContent"
+        id="messageContent"
         required
         placeholder="Your Message"
       ></textarea>
+      <% locals.errors && errors.forEach(err => { %>
+        <% if(err.path === 'messageContent') { %>
+          <p class="error"><%= err.msg %></p>
+       <% } %>
+      <% }) %>
     </div>
     <button>Submit</button>
   </form>
