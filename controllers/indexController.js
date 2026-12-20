@@ -2,7 +2,7 @@ const db = require("../db");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 function loadMessages(req, res) {
-  const messages = db.messages;
+  const messages = db.getAllMessages();
   res.render("./pages/index", {
     title: "Mini Message Board",
     messages,

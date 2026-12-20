@@ -1,17 +1,17 @@
-const getFormattedDate = require("./helpers/formatDate");
+const { getFormattedDate, convertToLocal } = require("./helpers/formatDate");
 
 const messages = [
   {
     id: 1,
     text: "Hey, how is your day going?",
     user: "Me",
-    added: getFormattedDate(),
+    added: new Date(),
   },
   {
     id: 2,
     text: "Yay, a sample message",
     user: "John",
-    added: getFormattedDate(),
+    added: new Date(),
   },
 ];
 
@@ -19,10 +19,20 @@ const addMessage = (text, user) =>
   messages.push({
     text,
     user,
-    added: getFormattedDate(),
+    added: new Date(),
     id: messages.length + 1,
   });
 
-const getMessage = (id) => messages.find((ms) => ms.id === id);
+const getMessage = (id) => {
+  const message = messages.find((ms) => ms.id === id);
+  return { ...message, added: getFormattedDate(convertToLocal(message.added)) };
+};
 
-module.exports = { messages, addMessage, getMessage };
+const getAllMessages = () => {
+  return messages.map((message) => ({
+    ...message,
+    added: getFormattedDate(convertToLocal(message.added)),
+  }));
+};
+
+module.exports = { getAllMessages, addMessage, getMessage };
