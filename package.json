@@ -4,9 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "populateDB": "node ./db/populatedb.js",
-    "dev": "NODE_ENV=dev node --watch --env-file=.env app.js",
-    "prod": "NODE_ENV=prod node --env-file-if-exists=.env app.js"
+    "populateDB": "node ./db/populatedb.js"
   },
   "repository": {
     "type": "git",
