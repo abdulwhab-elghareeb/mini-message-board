@@ -50,7 +50,8 @@ const addMessagePost = [
 
 async function openMessageGet(req, res) {
   const { messageId } = req.params;
-  const message = await db.getMessage(Number(messageId));
+  if (!parseInt(messageId)) throw new TypeError("Expected valid number after '/message'");
+  const message = await db.getMessage(parseInt(messageId));
 
   if (!message) throw new CustomNotFoundError("Message Not Found");
 
