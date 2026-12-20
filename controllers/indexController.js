@@ -1,8 +1,9 @@
-const db = require("../db");
+const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
-function loadMessages(req, res) {
-  const messages = db.messages;
+async function loadMessages(req, res) {
+  const messages = await db.getAllMessages();
+  console.log(messages)
   res.render("./pages/index", {
     title: "Mini Message Board",
     messages,
@@ -10,19 +11,19 @@ function loadMessages(req, res) {
   });
 }
 
-function loadForm(req, res) {
+async function loadForm(req, res) {
   res.render("./pages/form", { title: "New Message", link: "/" });
 }
 
-function addMessage(req, res) {
+async function addMessage(req, res) {
   const { authorName, messageText } = req.body;
-  db.addMessage(messageText, authorName);
+  await db.addMessage(messageText, authorName);
   res.redirect("/");
 }
 
-function openMessage(req, res) {
+async function openMessage(req, res) {
   const { messageId } = req.params;
-  const message = db.getMessage(Number(messageId));
+  const message = await db.getMessage(Number(messageId));
 
   if(!message) throw new CustomNotFoundError("Message Not Found")
 

@@ -1,14 +1,14 @@
 <%- include('../partials/header') %>
 <main class="wrapper"> 
-  <h1>Messages</h1>
+<h1>Messages</h1>
   <ul>
     <% for(message of messages) { %>
       <li>
         <article>
-          <h2><%= message.user %></h2>
-          <p class="message"><%= message.text %></p>
-          <time datetime=<%= message.added.slice(0, message.added.indexOf("|")) %>>
-            <%= message.added %>
+          <h2><%= message.author %></h2>
+          <p class="message"><%= message.content %></p>
+          <time datetime=<%= message.formatteddate.slice(0, message.formatteddate.indexOf("|")) %>>
+            <%= message.formatteddate %>
           </time>
           <a href=<%= `/message${message.id}` %>>Open</a>
         </article>
