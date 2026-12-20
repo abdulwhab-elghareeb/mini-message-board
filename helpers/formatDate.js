@@ -1,12 +1,11 @@
-function getFormattedDate(date) {
-  const year = date.getFullYear();
-  const month = date.getMonth();
-  const day = date.getDate();
-  const hour = date.getHours();
-  const minutes = date.getMinutes();
-  return `${year}/${month}/${day} | ${hour}:${minutes < 10 ? `0${minutes}` : minutes}`;
+function getFormattedDate() {
+  const date = new Date();
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth();
+  const day = date.getUTCDate();
+  const hour = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
+  return `${year}/${month}/${day} | ${hour}:${minutes < 10 ? `0${minutes}` : minutes} UTC`;
 }
 
-const convertToLocal = (date) => new Date(Date.parse(date.toLocaleString()));
-
-module.exports = { getFormattedDate, convertToLocal };
+module.exports = getFormattedDate;
