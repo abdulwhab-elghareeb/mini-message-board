@@ -43,7 +43,7 @@ const addMessagePost = [
     }
 
     const { authorName, messageContent } = matchedData(req);
-    await db.addMessage(messageContent, authorName);
+    await db.addMessage(authorName, messageContent);
     res.redirect("/");
   },
 ];
